@@ -14,26 +14,25 @@ import com.tec.cruddsi3.model.cCategoria;
 public class cCategoriaService implements iCategoriaService {
     @Autowired
     private iCategoria data;
-    
+
     @Override
-    public List<cCategoria> find(){
+    public List<cCategoria> find() {
         return (List<cCategoria>) data.findAll();
     }
+
     @Override
-    public Optional<cCategoria> findById(int id){
+    public Optional<cCategoria> findById(int id) {
         return (Optional<cCategoria>) data.findById(id);
     }
+
     @Override
-    public int save(cCategoria obj){
-        int res=0;
-        cCategoria oProducto = data.save(obj);
-        if (oProducto.equals(null)) {
-            res=1;
-        }
-        return res;
+    public int save(cCategoria obj) {
+        cCategoria categoria = data.save(obj);
+        return categoria.getId();
     }
+
     @Override
-    public void delete(int id){
+    public void delete(int id) {
         data.deleteById(id);
     }
 }
